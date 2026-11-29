@@ -8,7 +8,7 @@
 
 @theme {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+        'Urbanist', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -48,6 +48,16 @@
     --color-chart-4: var(--chart-4);
     --color-chart-5: var(--chart-5);
 
+    --color-lime: var(--lime);
+    --color-lime-foreground: var(--lime-foreground);
+    --color-forest: var(--forest);
+    --color-forest-foreground: var(--forest-foreground);
+    --color-surface: var(--surface);
+    --color-positive: var(--positive);
+    --color-negative: var(--negative);
+
+    --radius-card: 1.5rem;
+
     --color-sidebar: var(--sidebar-background);
     --color-sidebar-foreground: var(--sidebar-foreground);
     --color-sidebar-primary: var(--sidebar-primary);
@@ -77,74 +87,88 @@
 }
 
 :root {
-    --background: hsl(0, 0%, 100%);
-    --foreground: hsl(0, 0%, 3.9%);
-    --card: hsl(0, 0%, 100%);
-    --card-foreground: hsl(0, 0%, 3.9%);
-    --popover: hsl(0, 0%, 100%);
-    --popover-foreground: hsl(0, 0%, 3.9%);
-    --primary: hsl(0, 0%, 9%);
-    --primary-foreground: hsl(0, 0%, 98%);
-    --secondary: hsl(0, 0%, 96.1%);
-    --secondary-foreground: hsl(0, 0%, 9%);
-    --muted: hsl(0, 0%, 96.1%);
-    --muted-foreground: hsl(0, 0%, 45.1%);
-    --accent: hsl(0, 0%, 96.1%);
-    --accent-foreground: hsl(0, 0%, 9%);
-    --destructive: hsl(0, 84.2%, 60.2%);
-    --destructive-foreground: hsl(0, 0%, 98%);
-    --border: hsl(0, 0%, 92.8%);
-    --input: hsl(0, 0%, 89.8%);
-    --ring: hsl(0, 0%, 3.9%);
-    --chart-1: hsl(12, 76%, 61%);
-    --chart-2: hsl(173, 58%, 39%);
-    --chart-3: hsl(197, 37%, 24%);
-    --chart-4: hsl(43, 74%, 66%);
-    --chart-5: hsl(27, 87%, 67%);
-    --radius: 0.5rem;
-    --sidebar-background: hsl(0, 0%, 98%);
-    --sidebar-foreground: hsl(240, 5.3%, 30%);
-    --sidebar-primary: hsl(0, 0%, 10%);
-    --sidebar-primary-foreground: hsl(0, 0%, 98%);
-    --sidebar-accent: hsl(0, 0%, 94%);
-    --sidebar-accent-foreground: hsl(0, 0%, 30%);
-    --sidebar-border: hsl(0, 0%, 91%);
-    --sidebar-ring: hsl(217.2, 91.2%, 59.8%);
+    --background: #f2f2f2;
+    --foreground: #111510;
+    --card: #ffffff;
+    --card-foreground: #111510;
+    --popover: #ffffff;
+    --popover-foreground: #111510;
+    --primary: #1f4d1a;
+    --primary-foreground: #ffffff;
+    --secondary: #f2f2f2;
+    --secondary-foreground: #111510;
+    --muted: #f2f2f2;
+    --muted-foreground: #6b6f69;
+    --accent: #eef0ec;
+    --accent-foreground: #111510;
+    --destructive: #d9412b;
+    --destructive-foreground: #ffffff;
+    --border: #e7e8e5;
+    --input: #e2e3e0;
+    --ring: #1f4d1a;
+    --surface: #f6f7f5;
+    --lime: #b5ec6f;
+    --lime-foreground: #142b10;
+    --forest: #1f4d1a;
+    --forest-foreground: #ffffff;
+    --positive: #2f8a24;
+    --negative: #d9412b;
+    --chart-1: #1f4d1a;
+    --chart-2: #b5ec6f;
+    --chart-3: #7cc6a4;
+    --chart-4: #f4c76b;
+    --chart-5: #8fb3ff;
+    --radius: 0.875rem;
+    --sidebar-background: #ffffff;
+    --sidebar-foreground: #3f433d;
+    --sidebar-primary: #1f4d1a;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #f2f2f2;
+    --sidebar-accent-foreground: #111510;
+    --sidebar-border: #e7e8e5;
+    --sidebar-ring: #1f4d1a;
 }
 
 .dark {
-    --background: hsl(0, 0%, 3.9%);
-    --foreground: hsl(0, 0%, 98%);
-    --card: hsl(0, 0%, 3.9%);
-    --card-foreground: hsl(0, 0%, 98%);
-    --popover: hsl(0, 0%, 3.9%);
-    --popover-foreground: hsl(0, 0%, 98%);
-    --primary: hsl(0, 0%, 98%);
-    --primary-foreground: hsl(0, 0%, 9%);
-    --secondary: hsl(0, 0%, 14.9%);
-    --secondary-foreground: hsl(0, 0%, 98%);
-    --muted: hsl(0, 0%, 6.9%);
-    --muted-foreground: hsl(0, 0%, 63.9%);
-    --accent: hsl(0, 0%, 14.9%);
-    --accent-foreground: hsl(0, 0%, 98%);
-    --destructive: hsl(0, 84%, 60%);
-    --destructive-foreground: hsl(0, 0%, 98%);
-    --border: hsl(0, 0%, 14.9%);
-    --input: hsl(0, 0%, 14.9%);
-    --ring: hsl(0, 0%, 83.1%);
-    --chart-1: hsl(220, 70%, 50%);
-    --chart-2: hsl(160, 60%, 45%);
-    --chart-3: hsl(30, 80%, 55%);
-    --chart-4: hsl(280, 65%, 60%);
-    --chart-5: hsl(340, 75%, 55%);
-    --sidebar-background: hsl(0, 0%, 7%);
-    --sidebar-foreground: hsl(0, 0%, 80%);
-    --sidebar-primary: hsl(360, 100%, 100%);
-    --sidebar-primary-foreground: hsl(0, 0%, 100%);
-    --sidebar-accent: hsl(0, 0%, 15.9%);
-    --sidebar-accent-foreground: hsl(240, 4.8%, 95.9%);
-    --sidebar-border: hsl(0, 0%, 15.9%);
-    --sidebar-ring: hsl(217.2, 91.2%, 59.8%);
+    --background: #0c0f0b;
+    --foreground: #eef1ea;
+    --card: #161a15;
+    --card-foreground: #eef1ea;
+    --popover: #1b2019;
+    --popover-foreground: #eef1ea;
+    --primary: #b5ec6f;
+    --primary-foreground: #142b10;
+    --secondary: #20261e;
+    --secondary-foreground: #eef1ea;
+    --muted: #20261e;
+    --muted-foreground: #9aa296;
+    --accent: #252c23;
+    --accent-foreground: #eef1ea;
+    --destructive: #f0644d;
+    --destructive-foreground: #ffffff;
+    --border: #262d24;
+    --input: #2d352a;
+    --ring: #b5ec6f;
+    --surface: #1d221b;
+    --lime: #b5ec6f;
+    --lime-foreground: #142b10;
+    --forest: #b5ec6f;
+    --forest-foreground: #142b10;
+    --positive: #8fdc5a;
+    --negative: #f37b66;
+    --chart-1: #b5ec6f;
+    --chart-2: #4f8f3f;
+    --chart-3: #7cc6a4;
+    --chart-4: #f4c76b;
+    --chart-5: #8fb3ff;
+    --sidebar-background: #161a15;
+    --sidebar-foreground: #c9cfc4;
+    --sidebar-primary: #b5ec6f;
+    --sidebar-primary-foreground: #142b10;
+    --sidebar-accent: #20261e;
+    --sidebar-accent-foreground: #eef1ea;
+    --sidebar-border: #262d24;
+    --sidebar-ring: #b5ec6f;
 }
 
 @layer base {
@@ -154,5 +178,17 @@
 
     body {
         @apply bg-background text-foreground;
+    }
+}
+
+@layer utilities {
+    .tabular {
+        font-variant-numeric: tabular-nums;
+    }
+    .no-scrollbar {
+        scrollbar-width: none;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
     }
 }

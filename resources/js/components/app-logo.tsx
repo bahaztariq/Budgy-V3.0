@@ -1,14 +1,11 @@
+import { cn } from '@/lib/utils';
 import AppLogoIcon from './app-logo-icon';
 
-export default function AppLogo() {
+export default function AppLogo({ className, showName = true }: { className?: string; showName?: boolean }) {
     return (
-        <>
-            <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-md">
-                <AppLogoIcon className="size-5 fill-current text-white dark:text-black" />
-            </div>
-            <div className="ml-1 grid flex-1 text-left text-sm">
-                <span className="mb-0.5 truncate leading-none font-semibold">Laravel Starter Kit</span>
-            </div>
-        </>
+        <span className={cn('inline-flex items-center gap-1.5', className)}>
+            <AppLogoIcon className="size-7 text-[#6fd400] dark:text-lime" />
+            {showName && <span className="text-xl font-bold tracking-tight">Budgy</span>}
+        </span>
     );
 }
