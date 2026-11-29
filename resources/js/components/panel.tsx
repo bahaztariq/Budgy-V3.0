@@ -3,7 +3,7 @@ import * as React from 'react';
 
 /** The large rounded white card used across the dashboard. */
 export function Panel({ className, ...props }: React.ComponentProps<'section'>) {
-    return <section className={cn('bg-card text-card-foreground rounded-[24px] p-5 sm:p-6', className)} {...props} />;
+    return <section className={cn('bg-card text-card-foreground min-w-0 rounded-[24px] p-5 sm:p-6', className)} {...props} />;
 }
 
 export function PanelHeader({ title, children, className }: { title: React.ReactNode; children?: React.ReactNode; className?: string }) {

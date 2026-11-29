@@ -24,7 +24,14 @@ type TxForm = {
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-export function TransactionDialog({ open, onOpenChange, transaction, categories, cards, defaultType = 'expense' }: {
+export function TransactionDialog({
+    open,
+    onOpenChange,
+    transaction,
+    categories,
+    cards,
+    defaultType = 'expense',
+}: {
     open: boolean;
     onOpenChange: (open: boolean) => void;
     transaction?: Transaction | null;
@@ -179,7 +186,12 @@ export function TransactionDialog({ open, onOpenChange, transaction, categories,
                     </Field>
                     {transaction?.receipt_url && (
                         <div className="bg-muted flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm">
-                            <a href={transaction.receipt_url} target="_blank" rel="noreferrer" className="flex items-center gap-2 font-medium underline-offset-2 hover:underline">
+                            <a
+                                href={transaction.receipt_url}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="flex items-center gap-2 font-medium underline-offset-2 hover:underline"
+                            >
                                 <Paperclip className="size-4" /> Current receipt
                             </a>
                             <label className="flex items-center gap-2">

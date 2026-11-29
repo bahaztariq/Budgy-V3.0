@@ -2,11 +2,12 @@
 
 namespace Database\Factories;
 
+use App\Models\Transfer;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<\App\Models\Transfer>
+ * @extends Factory<Transfer>
  */
 class TransferFactory extends Factory
 {

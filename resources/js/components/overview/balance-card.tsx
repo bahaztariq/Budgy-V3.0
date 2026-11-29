@@ -53,7 +53,11 @@ export function BalanceCard({ balance, netThisMonth, forecast }: { balance: numb
                     <p className="text-muted-foreground text-sm font-medium">Account number</p>
                     <div className="mt-0.5 flex items-center gap-2">
                         <span className="tabular font-semibold tracking-wide">{acct}</span>
-                        <button onClick={copy} className="text-muted-foreground hover:text-foreground rounded-full p-1" aria-label="Copy account number">
+                        <button
+                            onClick={copy}
+                            className="text-muted-foreground hover:text-foreground rounded-full p-1"
+                            aria-label="Copy account number"
+                        >
                             {copied ? <Check className="text-positive size-4" /> : <Copy className="size-4" />}
                         </button>
                     </div>
@@ -79,13 +83,19 @@ export function BalanceCard({ balance, netThisMonth, forecast }: { balance: numb
             <div>
                 <div className="text-muted-foreground flex items-center gap-2 text-sm font-medium">
                     Active Balance
-                    <button onClick={toggleHidden} className="hover:text-foreground rounded-full p-1" aria-label={hidden ? 'Show balance' : 'Hide balance'}>
+                    <button
+                        onClick={toggleHidden}
+                        className="hover:text-foreground rounded-full p-1"
+                        aria-label={hidden ? 'Show balance' : 'Hide balance'}
+                    >
                         {hidden ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                     </button>
                 </div>
                 <div className="mt-1 flex flex-wrap items-end gap-3">
                     <p className="tabular text-[2.6rem] leading-none font-bold tracking-tight sm:text-6xl">{mask(format(balance))}</p>
-                    <Pill className={cn('mb-1', netThisMonth >= 0 ? 'bg-lime/40 text-lime-foreground dark:text-lime' : 'bg-negative/15 text-negative')}>
+                    <Pill
+                        className={cn('mb-1', netThisMonth >= 0 ? 'bg-lime/40 text-lime-foreground dark:text-lime' : 'bg-negative/15 text-negative')}
+                    >
                         {mask(format(netThisMonth, { signed: true }))} this month
                     </Pill>
                 </div>
@@ -111,8 +121,8 @@ export function BalanceCard({ balance, netThisMonth, forecast }: { balance: numb
                 <Sparkles className="text-forest dark:text-lime mt-0.5 size-4 shrink-0" />
                 <span>
                     At your current pace of <strong className="text-foreground">{format(forecast.daily_rate)}/day</strong>, you'll spend about{' '}
-                    <strong className="text-foreground">{format(forecast.projected_expense, { compact: true })}</strong> this month and end with roughly{' '}
-                    <strong className="text-foreground">{mask(format(forecast.projected_balance, { compact: true }))}</strong>.
+                    <strong className="text-foreground">{format(forecast.projected_expense, { compact: true })}</strong> this month and end with
+                    roughly <strong className="text-foreground">{mask(format(forecast.projected_balance, { compact: true }))}</strong>.
                 </span>
             </p>
 

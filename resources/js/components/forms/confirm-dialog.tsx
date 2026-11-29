@@ -10,7 +10,13 @@ export function ConfirmDelete({ url, title, description, onClose }: { url: strin
     const confirm = () => {
         if (!url) return;
         setBusy(true);
-        router.delete(url, { preserveScroll: true, onFinish: () => { setBusy(false); onClose(); } });
+        router.delete(url, {
+            preserveScroll: true,
+            onFinish: () => {
+                setBusy(false);
+                onClose();
+            },
+        });
     };
 
     return (

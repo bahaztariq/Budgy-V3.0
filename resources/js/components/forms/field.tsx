@@ -3,7 +3,14 @@ import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import * as React from 'react';
 
-export function Field({ label, error, htmlFor, children, className, hint }: {
+export function Field({
+    label,
+    error,
+    htmlFor,
+    children,
+    className,
+    hint,
+}: {
     label: string;
     error?: string;
     htmlFor?: string;
@@ -33,7 +40,12 @@ export const NativeSelect = React.forwardRef<HTMLSelectElement, React.ComponentP
 ));
 NativeSelect.displayName = 'NativeSelect';
 
-export function SegmentedControl<T extends string>({ value, onChange, options, className }: {
+export function SegmentedControl<T extends string>({
+    value,
+    onChange,
+    options,
+    className,
+}: {
     value: T;
     onChange: (value: T) => void;
     options: { value: T; label: string }[];
@@ -73,7 +85,7 @@ export function ColorPicker({ value, onChange }: { value: string; onChange: (v: 
                     aria-checked={value === c}
                     aria-label={c}
                     onClick={() => onChange(c)}
-                    className={cn('size-8 rounded-full ring-offset-2 ring-offset-card transition', value === c && 'ring-foreground ring-2')}
+                    className={cn('ring-offset-card size-8 rounded-full ring-offset-2 transition', value === c && 'ring-foreground ring-2')}
                     style={{ backgroundColor: c }}
                 />
             ))}

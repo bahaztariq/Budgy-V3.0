@@ -58,7 +58,9 @@ function CardVisual({ card, selected, onClick }: { card: CardWithStats; selected
             <div>
                 <p className="text-xs opacity-75">Balance</p>
                 <p className="tabular text-2xl font-bold tracking-tight">{format(card.balance)}</p>
-                <p className="tabular mt-1 text-sm tracking-[0.2em] opacity-80">{card.last4 ? `•••• •••• •••• ${card.last4}` : card.brand === 'cash' ? 'Cash' : '••••'}</p>
+                <p className="tabular mt-1 text-sm tracking-[0.2em] opacity-80">
+                    {card.last4 ? `•••• •••• •••• ${card.last4}` : card.brand === 'cash' ? 'Cash' : '••••'}
+                </p>
             </div>
         </button>
     );
@@ -82,7 +84,7 @@ export default function Cards({ cards }: { cards: CardWithStats[] }) {
                 </Button>
             </PageTitle>
 
-            <div className="no-scrollbar -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pt-1 pb-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+            <div className="no-scrollbar -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pt-2.5 pb-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
                 {cards.map((c) => (
                     <CardVisual key={c.id} card={c} selected={c.id === selected?.id} onClick={() => setSelectedId(c.id)} />
                 ))}
@@ -95,7 +97,7 @@ export default function Cards({ cards }: { cards: CardWithStats[] }) {
             </div>
 
             {selected && (
-                <div className="grid gap-4 lg:grid-cols-12 lg:gap-5">
+                <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
                     <Panel className="flex flex-col gap-5 lg:col-span-4">
                         <PanelHeader title={selected.name}>
                             {selected.is_default ? (
@@ -103,7 +105,11 @@ export default function Cards({ cards }: { cards: CardWithStats[] }) {
                                     <Star className="size-3 fill-current" /> Default
                                 </Pill>
                             ) : (
-                                <Button variant="outline" size="sm" onClick={() => router.post(route('cards.default', selected.id), {}, { preserveScroll: true })}>
+                                <Button
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => router.post(route('cards.default', selected.id), {}, { preserveScroll: true })}
+                                >
                                     <Star /> Set default
                                 </Button>
                             )}
@@ -140,7 +146,10 @@ export default function Cards({ cards }: { cards: CardWithStats[] }) {
                     </Panel>
                     <Panel className="lg:col-span-8">
                         <PanelHeader title="Recent activity">
-                            <Link href={route('wealth', { card_id: selected.id })} className="text-muted-foreground hover:text-foreground text-sm font-semibold">
+                            <Link
+                                href={route('wealth', { card_id: selected.id })}
+                                className="text-muted-foreground hover:text-foreground text-sm font-semibold"
+                            >
                                 All {selected.transactions_count} transactions
                             </Link>
                         </PanelHeader>

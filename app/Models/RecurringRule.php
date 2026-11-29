@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\Frequency;
 use App\Enums\IncomeSource;
 use App\Enums\TransactionType;
+use Database\Factories\RecurringRuleFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -12,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class RecurringRule extends Model
 {
-    /** @use HasFactory<\Database\Factories\RecurringRuleFactory> */
+    /** @use HasFactory<RecurringRuleFactory> */
     use HasFactory;
 
     protected $fillable = [

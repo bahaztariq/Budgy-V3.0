@@ -3,7 +3,17 @@ import { type Goal } from '@/types';
 import { CalendarDays, Pencil, Plus, Trash2 } from 'lucide-react';
 import { Button } from './ui/button';
 
-export function GoalCard({ goal, onContribute, onEdit, onDelete }: { goal: Goal; onContribute: () => void; onEdit: () => void; onDelete: () => void }) {
+export function GoalCard({
+    goal,
+    onContribute,
+    onEdit,
+    onDelete,
+}: {
+    goal: Goal;
+    onContribute: () => void;
+    onEdit: () => void;
+    onDelete: () => void;
+}) {
     const { format } = useMoney();
     const saved = Number(goal.saved_amount);
     const target = Number(goal.target_amount);
@@ -31,7 +41,13 @@ export function GoalCard({ goal, onContribute, onEdit, onDelete }: { goal: Goal;
                 <p className="text-muted-foreground text-sm">of {format(target, { compact: true })}</p>
             </div>
             <div>
-                <div className="bg-card h-2.5 overflow-hidden rounded-full" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
+                <div
+                    className="bg-card h-2.5 overflow-hidden rounded-full"
+                    role="progressbar"
+                    aria-valuenow={Math.round(pct)}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                >
                     <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: goal.color }} />
                 </div>
                 <div className="text-muted-foreground mt-2 flex items-center justify-between text-xs font-medium">

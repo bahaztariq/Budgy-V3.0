@@ -20,7 +20,14 @@ export function CardDialog({ open, onOpenChange, card }: { open: boolean; onOpen
         form.clearErrors();
         form.setData(
             card
-                ? { name: card.name, brand: card.brand, last4: card.last4 ?? '', color: card.color ?? '#1f4d1a', is_default: card.is_default, opening_balance: '' }
+                ? {
+                      name: card.name,
+                      brand: card.brand,
+                      last4: card.last4 ?? '',
+                      color: card.color ?? '#1f4d1a',
+                      is_default: card.is_default,
+                      opening_balance: '',
+                  }
                 : { name: '', brand: 'visa', last4: '', color: '#1f4d1a', is_default: false, opening_balance: '' },
         );
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -47,7 +54,15 @@ export function CardDialog({ open, onOpenChange, card }: { open: boolean; onOpen
                 </DialogHeader>
                 <form onSubmit={submit} className="grid gap-4">
                     <Field label="Name" htmlFor="card-name" error={form.errors.name}>
-                        <Input id="card-name" required autoFocus maxLength={60} placeholder="e.g. Travel card" value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} />
+                        <Input
+                            id="card-name"
+                            required
+                            autoFocus
+                            maxLength={60}
+                            placeholder="e.g. Travel card"
+                            value={form.data.name}
+                            onChange={(e) => form.setData('name', e.target.value)}
+                        />
                     </Field>
                     <div className="grid grid-cols-2 gap-3">
                         <Field label="Type" htmlFor="card-brand" error={form.errors.brand}>
@@ -71,8 +86,21 @@ export function CardDialog({ open, onOpenChange, card }: { open: boolean; onOpen
                         </Field>
                     </div>
                     {!card && (
-                        <Field label={`Opening balance (${symbol})`} htmlFor="card-opening" error={form.errors.opening_balance} hint="Recorded as an income transaction on this card">
-                            <Input id="card-opening" type="number" step="0.01" min="0" placeholder="0" value={form.data.opening_balance} onChange={(e) => form.setData('opening_balance', e.target.value)} />
+                        <Field
+                            label={`Opening balance (${symbol})`}
+                            htmlFor="card-opening"
+                            error={form.errors.opening_balance}
+                            hint="Recorded as an income transaction on this card"
+                        >
+                            <Input
+                                id="card-opening"
+                                type="number"
+                                step="0.01"
+                                min="0"
+                                placeholder="0"
+                                value={form.data.opening_balance}
+                                onChange={(e) => form.setData('opening_balance', e.target.value)}
+                            />
                         </Field>
                     )}
                     <Field label="Color" error={form.errors.color}>

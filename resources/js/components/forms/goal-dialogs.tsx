@@ -21,7 +21,13 @@ export function GoalDialog({ open, onOpenChange, goal }: { open: boolean; onOpen
         form.clearErrors();
         form.setData(
             goal
-                ? { name: goal.name, target_amount: toAmountInput(goal.target_amount, convert), saved_amount: '', deadline: goal.deadline ?? '', color: goal.color }
+                ? {
+                      name: goal.name,
+                      target_amount: toAmountInput(goal.target_amount, convert),
+                      saved_amount: '',
+                      deadline: goal.deadline ?? '',
+                      color: goal.color,
+                  }
                 : { name: '', target_amount: '', saved_amount: '', deadline: '', color: '#b5ec6f' },
         );
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -29,7 +35,12 @@ export function GoalDialog({ open, onOpenChange, goal }: { open: boolean; onOpen
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
-        form.transform((d) => ({ ...d, target_amount: money(toBase, d.target_amount), saved_amount: money(toBase, d.saved_amount), deadline: d.deadline || null }));
+        form.transform((d) => ({
+            ...d,
+            target_amount: money(toBase, d.target_amount),
+            saved_amount: money(toBase, d.saved_amount),
+            deadline: d.deadline || null,
+        }));
         const opts = { preserveScroll: true, onSuccess: () => onOpenChange(false) };
         if (goal) form.put(route('goals.update', goal.id), opts);
         else form.post(route('goals.store'), opts);
@@ -44,19 +55,48 @@ export function GoalDialog({ open, onOpenChange, goal }: { open: boolean; onOpen
                 </DialogHeader>
                 <form onSubmit={submit} className="grid gap-4">
                     <Field label="Name" htmlFor="goal-name" error={form.errors.name}>
-                        <Input id="goal-name" required autoFocus maxLength={80} placeholder="e.g. Emergency fund" value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} />
+                        <Input
+                            id="goal-name"
+                            required
+                            autoFocus
+                            maxLength={80}
+                            placeholder="e.g. Emergency fund"
+                            value={form.data.name}
+                            onChange={(e) => form.setData('name', e.target.value)}
+                        />
                     </Field>
                     <div className="grid grid-cols-2 gap-3">
                         <Field label={`Target (${symbol})`} htmlFor="goal-target" error={form.errors.target_amount}>
-                            <Input id="goal-target" type="number" step="0.01" min="1" required value={form.data.target_amount} onChange={(e) => form.setData('target_amount', e.target.value)} />
+                            <Input
+                                id="goal-target"
+                                type="number"
+                                step="0.01"
+                                min="1"
+                                required
+                                value={form.data.target_amount}
+                                onChange={(e) => form.setData('target_amount', e.target.value)}
+                            />
                         </Field>
                         <Field label="Deadline" htmlFor="goal-deadline" error={form.errors.deadline}>
-                            <Input id="goal-deadline" type="date" value={form.data.deadline} onChange={(e) => form.setData('deadline', e.target.value)} />
+                            <Input
+                                id="goal-deadline"
+                                type="date"
+                                value={form.data.deadline}
+                                onChange={(e) => form.setData('deadline', e.target.value)}
+                            />
                         </Field>
                     </div>
                     {!goal && (
                         <Field label={`Already saved (${symbol})`} htmlFor="goal-saved" error={form.errors.saved_amount}>
-                            <Input id="goal-saved" type="number" step="0.01" min="0" placeholder="0" value={form.data.saved_amount} onChange={(e) => form.setData('saved_amount', e.target.value)} />
+                            <Input
+                                id="goal-saved"
+                                type="number"
+                                step="0.01"
+                                min="0"
+                                placeholder="0"
+                                value={form.data.saved_amount}
+                                onChange={(e) => form.setData('saved_amount', e.target.value)}
+                            />
                         </Field>
                     )}
                     <Field label="Color" error={form.errors.color}>
@@ -107,7 +147,16 @@ export function ContributeDialog({ goal, onClose }: { goal: Goal | null; onClose
                 </DialogHeader>
                 <form onSubmit={submit} className="grid gap-4">
                     <Field label={`Amount (${symbol})`} htmlFor="contrib-amount" error={form.errors.amount}>
-                        <Input id="contrib-amount" type="number" step="0.01" min="0.01" required autoFocus value={form.data.amount} onChange={(e) => form.setData('amount', e.target.value)} />
+                        <Input
+                            id="contrib-amount"
+                            type="number"
+                            step="0.01"
+                            min="0.01"
+                            required
+                            autoFocus
+                            value={form.data.amount}
+                            onChange={(e) => form.setData('amount', e.target.value)}
+                        />
                     </Field>
                     <DialogFooter className="gap-2">
                         <Button type="button" variant="ghost" onClick={onClose}>

@@ -2,11 +2,12 @@
 
 namespace Database\Factories;
 
+use App\Models\RecurringRule;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<\App\Models\RecurringRule>
+ * @extends Factory<RecurringRule>
  */
 class RecurringRuleFactory extends Factory
 {

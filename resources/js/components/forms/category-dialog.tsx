@@ -22,7 +22,13 @@ export function CategoryDialog({ open, onOpenChange, category }: { open: boolean
         form.clearErrors();
         form.setData(
             category
-                ? { name: category.name, type: category.type, icon: category.icon, color: category.color, monthly_limit: toAmountInput(category.monthly_limit ?? null, convert) }
+                ? {
+                      name: category.name,
+                      type: category.type,
+                      icon: category.icon,
+                      color: category.color,
+                      monthly_limit: toAmountInput(category.monthly_limit ?? null, convert),
+                  }
                 : blank,
         );
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -56,11 +62,30 @@ export function CategoryDialog({ open, onOpenChange, category }: { open: boolean
                         ]}
                     />
                     <Field label="Name" htmlFor="cat-name" error={form.errors.name}>
-                        <Input id="cat-name" required autoFocus maxLength={40} value={form.data.name} onChange={(e) => form.setData('name', e.target.value)} />
+                        <Input
+                            id="cat-name"
+                            required
+                            autoFocus
+                            maxLength={40}
+                            value={form.data.name}
+                            onChange={(e) => form.setData('name', e.target.value)}
+                        />
                     </Field>
                     {form.data.type === 'expense' && (
-                        <Field label={`Monthly limit (${symbol})`} htmlFor="cat-limit" error={form.errors.monthly_limit} hint="Leave empty for no limit">
-                            <Input id="cat-limit" type="number" step="0.01" min="0" value={form.data.monthly_limit} onChange={(e) => form.setData('monthly_limit', e.target.value)} />
+                        <Field
+                            label={`Monthly limit (${symbol})`}
+                            htmlFor="cat-limit"
+                            error={form.errors.monthly_limit}
+                            hint="Leave empty for no limit"
+                        >
+                            <Input
+                                id="cat-limit"
+                                type="number"
+                                step="0.01"
+                                min="0"
+                                value={form.data.monthly_limit}
+                                onChange={(e) => form.setData('monthly_limit', e.target.value)}
+                            />
                         </Field>
                     )}
                     <Field label="Icon" error={form.errors.icon}>
@@ -75,7 +100,9 @@ export function CategoryDialog({ open, onOpenChange, category }: { open: boolean
                                     onClick={() => form.setData('icon', key)}
                                     className={cn(
                                         'flex size-9 items-center justify-center rounded-full transition-colors',
-                                        form.data.icon === key ? 'bg-lime text-lime-foreground' : 'bg-muted text-muted-foreground hover:text-foreground',
+                                        form.data.icon === key
+                                            ? 'bg-lime text-lime-foreground'
+                                            : 'bg-muted text-muted-foreground hover:text-foreground',
                                     )}
                                 >
                                     <Icon className="size-4" />

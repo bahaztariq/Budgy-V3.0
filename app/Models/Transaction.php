@@ -5,6 +5,8 @@ namespace App\Models;
 use App\Enums\IncomeSource;
 use App\Enums\TransactionType;
 use App\Observers\TransactionObserver;
+use Carbon\CarbonInterface;
+use Database\Factories\TransactionFactory;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,7 +17,7 @@ use Illuminate\Support\Facades\Storage;
 #[ObservedBy(TransactionObserver::class)]
 class Transaction extends Model
 {
-    /** @use HasFactory<\Database\Factories\TransactionFactory> */
+    /** @use HasFactory<TransactionFactory> */
     use HasFactory;
 
     protected $fillable = [
@@ -70,7 +72,7 @@ class Transaction extends Model
         return $this->receipt_path ? Storage::disk('public')->url($this->receipt_path) : null;
     }
 
-    public function scopeInMonth(Builder $query, \Carbon\CarbonInterface $month): Builder
+    public function scopeInMonth(Builder $query, CarbonInterface $month): Builder
     {
         return $query->whereBetween($query->qualifyColumn('date'), [
             $month->copy()->startOfMonth()->toDateString(),

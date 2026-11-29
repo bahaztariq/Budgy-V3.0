@@ -74,13 +74,19 @@ export default function Welcome() {
 
                         <div className="relative">
                             <div className="overflow-hidden rounded-[28px]">
-                                <img src="/images/heroBanner.png" alt="Payment cards floating on a green background" className="aspect-[4/3] w-full object-cover" />
+                                <img
+                                    src="/images/heroBanner.png"
+                                    alt="Payment cards floating on a green background"
+                                    className="aspect-[4/3] w-full object-cover"
+                                />
                             </div>
                             <div className="bg-card absolute -bottom-6 left-4 w-64 rounded-[22px] p-4 shadow-xl sm:left-6">
                                 <p className="text-muted-foreground text-xs font-medium">Active balance</p>
                                 <p className="tabular text-3xl font-bold tracking-tight">43,989 DH</p>
                                 <div className="mt-3 flex items-center justify-between">
-                                    <span className="bg-lime/40 text-lime-foreground dark:text-lime rounded-full px-2 py-0.5 text-xs font-bold">+4,951 DH this month</span>
+                                    <span className="bg-lime/40 text-lime-foreground dark:text-lime rounded-full px-2 py-0.5 text-xs font-bold">
+                                        +4,951 DH this month
+                                    </span>
                                     <span className="bg-lime text-lime-foreground flex size-8 items-center justify-center rounded-full">
                                         <ArrowUpRight className="size-4" />
                                     </span>
@@ -92,7 +98,13 @@ export default function Welcome() {
                     <section className="mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Features">
                         {FEATURES.map((f, i) => (
                             <div key={f.title} className={i === 0 ? 'bg-lime text-lime-foreground rounded-[24px] p-6' : 'bg-card rounded-[24px] p-6'}>
-                                <span className={i === 0 ? 'bg-lime-foreground text-lime flex size-11 items-center justify-center rounded-full' : 'bg-muted flex size-11 items-center justify-center rounded-full'}>
+                                <span
+                                    className={
+                                        i === 0
+                                            ? 'bg-lime-foreground text-lime flex size-11 items-center justify-center rounded-full'
+                                            : 'bg-muted flex size-11 items-center justify-center rounded-full'
+                                    }
+                                >
                                     <f.icon className="size-5" />
                                 </span>
                                 <h2 className="mt-5 text-lg font-bold">{f.title}</h2>

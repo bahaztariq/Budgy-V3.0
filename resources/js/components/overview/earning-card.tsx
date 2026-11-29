@@ -54,12 +54,21 @@ export function EarningCard({ earning }: { earning: Earning }) {
                             </div>
                             <div className="flex items-center gap-2">
                                 <div className="bg-muted h-7 flex-1 overflow-hidden rounded-full">
-                                    <div
-                                        className={cn('flex h-full items-center justify-end rounded-full pr-1 transition-all', isTop ? 'bg-forest' : 'bg-lime/70')}
-                                        style={{ width: `${Math.max(s.total > 0 ? 12 : 0, (s.total / max) * 100)}%` }}
-                                    >
-                                        {isTop && <span className="bg-lime text-lime-foreground rounded-full px-2 py-0.5 text-[11px] font-bold">{s.share}%</span>}
-                                    </div>
+                                    {s.total > 0 && (
+                                        <div
+                                            className={cn(
+                                                'flex h-full items-center justify-end rounded-full pr-1 transition-all',
+                                                isTop ? 'bg-forest' : 'bg-lime/70',
+                                            )}
+                                            style={{ width: `${Math.max(s.total > 0 ? 12 : 0, (s.total / max) * 100)}%` }}
+                                        >
+                                            {isTop && (
+                                                <span className="bg-lime text-lime-foreground rounded-full px-2 py-0.5 text-[11px] font-bold">
+                                                    {s.share}%
+                                                </span>
+                                            )}
+                                        </div>
+                                    )}
                                 </div>
                             </div>
                         </li>

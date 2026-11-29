@@ -70,19 +70,25 @@ export default function Wealth({ filters, transactions, summary, trend, goals, c
                 </Button>
             </PageTitle>
 
-            <div className="grid gap-4 lg:grid-cols-12 lg:gap-5">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
                 <div className="grid grid-cols-3 gap-3 lg:col-span-4 lg:grid-cols-1">
                     <Panel className="p-4 sm:p-5">
                         <p className="text-muted-foreground text-xs font-medium sm:text-sm">Money in</p>
-                        <p className="text-positive tabular mt-1 truncate text-lg font-bold sm:text-2xl">{format(summary.inflow, { compact: true })}</p>
+                        <p className="text-positive tabular mt-1 truncate text-lg font-bold sm:text-2xl">
+                            {format(summary.inflow, { compact: true })}
+                        </p>
                     </Panel>
                     <Panel className="p-4 sm:p-5">
                         <p className="text-muted-foreground text-xs font-medium sm:text-sm">Money out</p>
-                        <p className="text-negative tabular mt-1 truncate text-lg font-bold sm:text-2xl">{format(summary.outflow, { compact: true })}</p>
+                        <p className="text-negative tabular mt-1 truncate text-lg font-bold sm:text-2xl">
+                            {format(summary.outflow, { compact: true })}
+                        </p>
                     </Panel>
                     <Panel className="bg-lime text-lime-foreground p-4 sm:p-5">
                         <p className="text-xs font-medium opacity-75 sm:text-sm">Net · {summary.count} items</p>
-                        <p className="tabular mt-1 truncate text-lg font-bold sm:text-2xl">{format(summary.inflow - summary.outflow, { compact: true, signed: true })}</p>
+                        <p className="tabular mt-1 truncate text-lg font-bold sm:text-2xl">
+                            {format(summary.inflow - summary.outflow, { compact: true, signed: true })}
+                        </p>
                     </Panel>
                 </div>
                 <Panel className="lg:col-span-8">
@@ -102,11 +108,16 @@ export default function Wealth({ filters, transactions, summary, trend, goals, c
                                 <Tooltip
                                     cursor={{ fill: 'var(--muted)' }}
                                     formatter={(v) => format(Number(v) / convert(1))}
-                                    contentStyle={{ borderRadius: 12, border: 'none', background: 'var(--popover)', color: 'var(--popover-foreground)' }}
+                                    contentStyle={{
+                                        borderRadius: 12,
+                                        border: 'none',
+                                        background: 'var(--popover)',
+                                        color: 'var(--popover-foreground)',
+                                    }}
                                 />
                                 <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
-                                <Bar dataKey="income" name="Income" fill="var(--color-forest)" radius={[8, 8, 8, 8]} maxBarSize={28} />
-                                <Bar dataKey="expense" name="Expenses" fill="var(--color-lime)" radius={[8, 8, 8, 8]} maxBarSize={28} />
+                                <Bar dataKey="income" name="Income" fill="var(--chart-1)" radius={[8, 8, 8, 8]} maxBarSize={28} />
+                                <Bar dataKey="expense" name="Expenses" fill="var(--chart-2)" radius={[8, 8, 8, 8]} maxBarSize={28} />
                             </BarChart>
                         </ResponsiveContainer>
                     </div>
@@ -171,7 +182,7 @@ export default function Wealth({ filters, transactions, summary, trend, goals, c
                             {hasFilters ? 'Try widening your filters.' : 'Add your first income or expense to get started.'}
                         </EmptyState>
                     ) : (
-                        <div className="-mx-2 overflow-x-auto">
+                        <div className="relative -mx-2 overflow-x-auto">
                             <table className="w-full min-w-[640px] text-sm">
                                 <thead>
                                     <tr className="text-muted-foreground text-left text-xs">
@@ -202,23 +213,42 @@ export default function Wealth({ filters, transactions, summary, trend, goals, c
                                                             </p>
                                                         </div>
                                                         {tx.receipt_url && (
-                                                            <a href={tx.receipt_url} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground" aria-label="View receipt">
+                                                            <a
+                                                                href={tx.receipt_url}
+                                                                target="_blank"
+                                                                rel="noreferrer"
+                                                                className="text-muted-foreground hover:text-foreground"
+                                                                aria-label="View receipt"
+                                                            >
                                                                 <Paperclip className="size-3.5" />
                                                             </a>
                                                         )}
                                                     </div>
                                                 </td>
                                                 <td className="text-muted-foreground px-2 py-2.5">{tx.category?.name ?? '—'}</td>
-                                                <td className="text-muted-foreground px-2 py-2.5">{tx.card ? `${tx.card.name}${tx.card.last4 ? ` ·${tx.card.last4}` : ''}` : '—'}</td>
+                                                <td className="text-muted-foreground px-2 py-2.5">
+                                                    {tx.card ? `${tx.card.name}${tx.card.last4 ? ` ·${tx.card.last4}` : ''}` : '—'}
+                                                </td>
                                                 <td className="text-muted-foreground px-2 py-2.5 whitespace-nowrap">{formatDate(tx.date)}</td>
-                                                <td className={cn('tabular px-2 py-2.5 text-right font-bold whitespace-nowrap', inflow ? 'text-positive' : 'text-negative')}>
+                                                <td
+                                                    className={cn(
+                                                        'tabular px-2 py-2.5 text-right font-bold whitespace-nowrap',
+                                                        inflow ? 'text-positive' : 'text-negative',
+                                                    )}
+                                                >
                                                     {inflow ? '+' : '-'}
                                                     {format(tx.amount)}
                                                 </td>
                                                 <td className="px-2 py-2.5 text-right whitespace-nowrap">
                                                     {editable && (
                                                         <>
-                                                            <Button variant="ghost" size="icon" className="size-8" aria-label="Edit" onClick={() => setTxDialog({ open: true, tx })}>
+                                                            <Button
+                                                                variant="ghost"
+                                                                size="icon"
+                                                                className="size-8"
+                                                                aria-label="Edit"
+                                                                onClick={() => setTxDialog({ open: true, tx })}
+                                                            >
                                                                 <Pencil className="size-3.5" />
                                                             </Button>
                                                             <Button
@@ -292,7 +322,11 @@ export default function Wealth({ filters, transactions, summary, trend, goals, c
                                     onContribute={() => setContributeTo(g)}
                                     onEdit={() => setGoalDialog({ open: true, goal: g })}
                                     onDelete={() =>
-                                        setConfirm({ url: route('goals.destroy', g.id), title: `Delete "${g.name}"?`, description: 'The goal and its contribution history will be removed.' })
+                                        setConfirm({
+                                            url: route('goals.destroy', g.id),
+                                            title: `Delete "${g.name}"?`,
+                                            description: 'The goal and its contribution history will be removed.',
+                                        })
                                     }
                                 />
                             ))}
@@ -310,7 +344,12 @@ export default function Wealth({ filters, transactions, summary, trend, goals, c
             />
             <GoalDialog open={goalDialog.open} onOpenChange={(open) => setGoalDialog((s) => ({ ...s, open }))} goal={goalDialog.goal} />
             <ContributeDialog goal={contributeTo} onClose={() => setContributeTo(null)} />
-            <ConfirmDelete url={confirm?.url ?? null} title={confirm?.title ?? ''} description={confirm?.description ?? ''} onClose={() => setConfirm(null)} />
+            <ConfirmDelete
+                url={confirm?.url ?? null}
+                title={confirm?.title ?? ''}
+                description={confirm?.description ?? ''}
+                onClose={() => setConfirm(null)}
+            />
         </AppLayout>
     );
 }

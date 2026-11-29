@@ -38,8 +38,8 @@ class DemoSeeder extends Seeder
         $cat = $this->categories($demo);
 
         $start = now()->startOfMonth()->subMonthsNoOverflow(2);
-        $opening = $start->copy()->subDay();
-        foreach ([[$main, 6500], [$savings, 18000], [$cash, 600]] as [$card, $amount]) {
+        $opening = $start->copy()->subMonthsNoOverflow(6); // outside the 6-month trend window
+        foreach ([[$main, 6500], [$savings, 18000], [$cash, 2500]] as [$card, $amount]) {
             $this->tx($demo, 'income', $amount, 'Opening balance', $opening, $card->id, $cat['Other income'], 'other');
         }
 
@@ -96,7 +96,6 @@ class DemoSeeder extends Seeder
             // Move some money to savings each month
             if ($past($day(3))) {
                 $this->tx($demo, 'expense', 2000, 'Transfer to savings', $day(3), $main->id, $cat['Savings']);
-                $this->tx($demo, 'income', 2000, 'From everyday card', $day(3), $savings->id, $cat['Other income'], 'other');
             }
         }
 

@@ -42,7 +42,12 @@ export function TransferDialog({ mode, onOpenChange }: { mode: 'send' | 'request
                     </DialogDescription>
                 </DialogHeader>
                 <form onSubmit={submit} className="grid gap-4">
-                    <Field label={sending ? 'Recipient' : 'Request from'} htmlFor="tr-recipient" error={form.errors.recipient} hint="Email or 12-digit account number">
+                    <Field
+                        label={sending ? 'Recipient' : 'Request from'}
+                        htmlFor="tr-recipient"
+                        error={form.errors.recipient}
+                        hint="Email or 12-digit account number"
+                    >
                         <Input
                             id="tr-recipient"
                             required
@@ -65,7 +70,13 @@ export function TransferDialog({ mode, onOpenChange }: { mode: 'send' | 'request
                         />
                     </Field>
                     <Field label="Note (optional)" htmlFor="tr-note" error={form.errors.note}>
-                        <Input id="tr-note" maxLength={120} placeholder="What's it for?" value={form.data.note} onChange={(e) => form.setData('note', e.target.value)} />
+                        <Input
+                            id="tr-note"
+                            maxLength={120}
+                            placeholder="What's it for?"
+                            value={form.data.note}
+                            onChange={(e) => form.setData('note', e.target.value)}
+                        />
                     </Field>
                     <DialogFooter className="gap-2">
                         <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>

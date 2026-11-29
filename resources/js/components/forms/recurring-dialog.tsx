@@ -22,7 +22,13 @@ type RuleForm = {
     card_id: string;
 };
 
-export function RecurringDialog({ open, onOpenChange, rule, categories, cards }: {
+export function RecurringDialog({
+    open,
+    onOpenChange,
+    rule,
+    categories,
+    cards,
+}: {
     open: boolean;
     onOpenChange: (o: boolean) => void;
     rule?: RecurringRule | null;
@@ -98,14 +104,34 @@ export function RecurringDialog({ open, onOpenChange, rule, categories, cards }:
                         ]}
                     />
                     <Field label="Description" htmlFor="rr-desc" error={form.errors.description}>
-                        <Input id="rr-desc" required autoFocus maxLength={255} placeholder="e.g. Music streaming" value={form.data.description} onChange={(e) => form.setData('description', e.target.value)} />
+                        <Input
+                            id="rr-desc"
+                            required
+                            autoFocus
+                            maxLength={255}
+                            placeholder="e.g. Music streaming"
+                            value={form.data.description}
+                            onChange={(e) => form.setData('description', e.target.value)}
+                        />
                     </Field>
                     <div className="grid grid-cols-2 gap-3">
                         <Field label={`Amount (${symbol})`} htmlFor="rr-amount" error={form.errors.amount}>
-                            <Input id="rr-amount" type="number" step="0.01" min="0.01" required value={form.data.amount} onChange={(e) => form.setData('amount', e.target.value)} />
+                            <Input
+                                id="rr-amount"
+                                type="number"
+                                step="0.01"
+                                min="0.01"
+                                required
+                                value={form.data.amount}
+                                onChange={(e) => form.setData('amount', e.target.value)}
+                            />
                         </Field>
                         <Field label="Repeats" htmlFor="rr-freq" error={form.errors.frequency}>
-                            <NativeSelect id="rr-freq" value={form.data.frequency} onChange={(e) => form.setData('frequency', e.target.value as RuleForm['frequency'])}>
+                            <NativeSelect
+                                id="rr-freq"
+                                value={form.data.frequency}
+                                onChange={(e) => form.setData('frequency', e.target.value as RuleForm['frequency'])}
+                            >
                                 <option value="monthly">Monthly</option>
                                 <option value="weekly">Weekly</option>
                             </NativeSelect>
@@ -113,7 +139,13 @@ export function RecurringDialog({ open, onOpenChange, rule, categories, cards }:
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                         <Field label="Next date" htmlFor="rr-next" error={form.errors.next_run_at}>
-                            <Input id="rr-next" type="date" required value={form.data.next_run_at} onChange={(e) => form.setData('next_run_at', e.target.value)} />
+                            <Input
+                                id="rr-next"
+                                type="date"
+                                required
+                                value={form.data.next_run_at}
+                                onChange={(e) => form.setData('next_run_at', e.target.value)}
+                            />
                         </Field>
                         <Field label="Category" htmlFor="rr-cat" error={form.errors.category_id}>
                             <NativeSelect id="rr-cat" value={form.data.category_id} onChange={(e) => form.setData('category_id', e.target.value)}>

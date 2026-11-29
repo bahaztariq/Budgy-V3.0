@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Carbon\CarbonInterface;
+use Database\Factories\GoalFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -9,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Goal extends Model
 {
-    /** @use HasFactory<\Database\Factories\GoalFactory> */
+    /** @use HasFactory<GoalFactory> */
     use HasFactory;
 
     protected $fillable = ['name', 'target_amount', 'saved_amount', 'deadline', 'color'];
@@ -33,7 +35,7 @@ class Goal extends Model
         return $this->hasMany(GoalContribution::class);
     }
 
-    public function contribute(float $amount, ?\Carbon\CarbonInterface $date = null): GoalContribution
+    public function contribute(float $amount, ?CarbonInterface $date = null): GoalContribution
     {
         $contribution = $this->contributions()->create([
             'amount' => $amount,

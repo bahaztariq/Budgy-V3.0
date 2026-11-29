@@ -34,7 +34,9 @@ export function TransactionsCard({ transactions, pending }: { transactions: Tran
                             <div className="flex items-center gap-3">
                                 <Avatar className="size-10">
                                     <AvatarImage src={t.from_user?.avatar ?? undefined} />
-                                    <AvatarFallback className="bg-forest text-forest-foreground text-xs font-bold">{initials(t.from_user?.name ?? '?')}</AvatarFallback>
+                                    <AvatarFallback className="bg-forest text-forest-foreground text-xs font-bold">
+                                        {initials(t.from_user?.name ?? '?')}
+                                    </AvatarFallback>
                                 </Avatar>
                                 <div className="min-w-0 flex-1">
                                     <p className="truncate text-sm font-semibold">{t.from_user?.name} requests</p>
@@ -46,7 +48,13 @@ export function TransactionsCard({ transactions, pending }: { transactions: Tran
                                 <Button size="sm" variant="forest" disabled={busy === t.id} onClick={() => respond(t, 'accept')}>
                                     Accept & pay
                                 </Button>
-                                <Button size="sm" variant="outline" className="bg-card" disabled={busy === t.id} onClick={() => respond(t, 'decline')}>
+                                <Button
+                                    size="sm"
+                                    variant="outline"
+                                    className="bg-card"
+                                    disabled={busy === t.id}
+                                    onClick={() => respond(t, 'decline')}
+                                >
                                     Decline
                                 </Button>
                             </div>

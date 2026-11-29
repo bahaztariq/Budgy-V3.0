@@ -21,7 +21,7 @@ export default function Overview({ balance, savings, spending, earning, forecast
     return (
         <AppLayout>
             <Head title="Overview" />
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">
                 <BalanceCard balance={balance.amount} netThisMonth={balance.net_this_month} forecast={forecast} />
                 <SavingsCard savings={savings} />
                 <SpendingCard spending={spending} />

@@ -1,9 +1,9 @@
 import { DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
 import { UserInfo } from '@/components/user-info';
+import { useAppearance } from '@/hooks/use-appearance';
 import { useMobileNavigation } from '@/hooks/use-mobile-navigation';
 import { type User } from '@/types';
 import { Link } from '@inertiajs/react';
-import { useAppearance } from '@/hooks/use-appearance';
 import { LogOut, Moon, Settings, Sun } from 'lucide-react';
 
 interface UserMenuContentProps {
@@ -13,7 +13,8 @@ interface UserMenuContentProps {
 export function UserMenuContent({ user }: UserMenuContentProps) {
     const cleanup = useMobileNavigation();
     const { appearance, updateAppearance } = useAppearance();
-    const isDark = appearance === 'dark' || (appearance === 'system' && typeof window !== 'undefined' && document.documentElement.classList.contains('dark'));
+    const isDark =
+        appearance === 'dark' || (appearance === 'system' && typeof window !== 'undefined' && document.documentElement.classList.contains('dark'));
 
     return (
         <>
@@ -30,7 +31,12 @@ export function UserMenuContent({ user }: UserMenuContentProps) {
                         Settings
                     </Link>
                 </DropdownMenuItem>
-                <DropdownMenuItem onSelect={(e) => { e.preventDefault(); updateAppearance(isDark ? 'light' : 'dark'); }}>
+                <DropdownMenuItem
+                    onSelect={(e) => {
+                        e.preventDefault();
+                        updateAppearance(isDark ? 'light' : 'dark');
+                    }}
+                >
                     {isDark ? <Sun className="mr-2" /> : <Moon className="mr-2" />}
                     {isDark ? 'Light mode' : 'Dark mode'}
                 </DropdownMenuItem>

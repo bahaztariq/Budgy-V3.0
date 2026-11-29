@@ -26,10 +26,14 @@ export function NotificationBell() {
     const items = notifications?.items ?? [];
 
     const open = (n: AppNotification) => {
-        router.post(route('notifications.read', n.id), {}, {
-            preserveScroll: true,
-            onSuccess: () => n.url && router.visit(n.url),
-        });
+        router.post(
+            route('notifications.read', n.id),
+            {},
+            {
+                preserveScroll: true,
+                onSuccess: () => n.url && router.visit(n.url),
+            },
+        );
     };
 
     return (

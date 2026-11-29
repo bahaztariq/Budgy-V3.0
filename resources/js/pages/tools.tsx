@@ -47,7 +47,13 @@ function BudgetBar({ category }: { category: Category }) {
 
     return (
         <div className="mt-2">
-            <div className="bg-muted h-2 overflow-hidden rounded-full" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
+            <div
+                className="bg-muted h-2 overflow-hidden rounded-full"
+                role="progressbar"
+                aria-valuenow={Math.round(pct)}
+                aria-valuemin={0}
+                aria-valuemax={100}
+            >
                 <div className={cn('h-full rounded-full', tone)} style={{ width: `${Math.min(100, pct)}%` }} />
             </div>
             <p className="text-muted-foreground mt-1 flex justify-between text-xs">
@@ -69,7 +75,9 @@ function Preferences() {
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
-        form.transform((d) => ({ monthly_income_target: d.monthly_income_target ? Math.round(toBase(Number(d.monthly_income_target)) * 100) / 100 : null }));
+        form.transform((d) => ({
+            monthly_income_target: d.monthly_income_target ? Math.round(toBase(Number(d.monthly_income_target)) * 100) / 100 : null,
+        }));
         form.patch(route('preferences.update'), { preserveScroll: true });
     };
 
@@ -133,7 +141,7 @@ export default function Tools({ categories, rules, upcoming, monthlySubscription
             <Head title="Tools" />
             <PageTitle title="Tools" description="Budgets, recurring payments, exports and settings." />
 
-            <div className="grid gap-4 lg:grid-cols-12 lg:gap-5">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
                 <Panel className="lg:col-span-7">
                     <PanelHeader title="Categories & monthly limits">
                         <Button variant="lime" size="sm" onClick={() => setCatDialog({ open: true, category: null })}>
@@ -153,10 +161,22 @@ export default function Tools({ categories, rules, upcoming, monthlySubscription
                                     <div className="flex items-center justify-between gap-2">
                                         <p className="truncate font-semibold">{c.name}</p>
                                         <div className="-my-1 flex shrink-0">
-                                            <Button variant="ghost" size="icon" className="size-8" aria-label={`Edit ${c.name}`} onClick={() => setCatDialog({ open: true, category: c })}>
+                                            <Button
+                                                variant="ghost"
+                                                size="icon"
+                                                className="size-8"
+                                                aria-label={`Edit ${c.name}`}
+                                                onClick={() => setCatDialog({ open: true, category: c })}
+                                            >
                                                 <Pencil className="size-3.5" />
                                             </Button>
-                                            <Button variant="ghost" size="icon" className="size-8" aria-label={`Delete ${c.name}`} onClick={() => deleteCategory(c)}>
+                                            <Button
+                                                variant="ghost"
+                                                size="icon"
+                                                className="size-8"
+                                                aria-label={`Delete ${c.name}`}
+                                                onClick={() => deleteCategory(c)}
+                                            >
                                                 <Trash2 className="size-3.5" />
                                             </Button>
                                         </div>
@@ -177,13 +197,24 @@ export default function Tools({ categories, rules, upcoming, monthlySubscription
                             <p className="text-muted-foreground mb-2 text-sm font-medium">Income categories</p>
                             <div className="flex flex-wrap gap-2">
                                 {income.map((c) => (
-                                    <span key={c.id} className="bg-muted inline-flex items-center gap-1.5 rounded-full py-1 pr-1 pl-1.5 text-sm font-medium">
+                                    <span
+                                        key={c.id}
+                                        className="bg-muted inline-flex items-center gap-1.5 rounded-full py-1 pr-1 pl-1.5 text-sm font-medium"
+                                    >
                                         <CategoryIcon icon={c.icon} color={c.color} size="sm" className="size-6" />
                                         {c.name}
-                                        <button className="hover:bg-card rounded-full p-1" aria-label={`Edit ${c.name}`} onClick={() => setCatDialog({ open: true, category: c })}>
+                                        <button
+                                            className="hover:bg-card rounded-full p-1"
+                                            aria-label={`Edit ${c.name}`}
+                                            onClick={() => setCatDialog({ open: true, category: c })}
+                                        >
                                             <Pencil className="size-3" />
                                         </button>
-                                        <button className="hover:bg-card rounded-full p-1" aria-label={`Delete ${c.name}`} onClick={() => deleteCategory(c)}>
+                                        <button
+                                            className="hover:bg-card rounded-full p-1"
+                                            aria-label={`Delete ${c.name}`}
+                                            onClick={() => deleteCategory(c)}
+                                        >
                                             <Trash2 className="size-3" />
                                         </button>
                                     </span>
@@ -193,7 +224,7 @@ export default function Tools({ categories, rules, upcoming, monthlySubscription
                     )}
                 </Panel>
 
-                <div className="grid content-start gap-4 lg:col-span-5 lg:gap-5">
+                <div className="grid min-w-0 content-start gap-4 lg:col-span-5 lg:gap-5">
                     <Panel>
                         <PanelHeader title="Upcoming payments">
                             <Pill className="bg-muted">{format(monthlySubscriptions, { compact: true })}/mo in subscriptions</Pill>
@@ -213,7 +244,9 @@ export default function Tools({ categories, rules, upcoming, monthlySubscription
                                         </div>
                                         <div className="text-right">
                                             <p className="tabular text-sm font-bold">{format(u.amount)}</p>
-                                            <p className={cn('text-xs font-semibold', u.days <= 3 ? 'text-negative' : 'text-muted-foreground')}>{when(u.days)}</p>
+                                            <p className={cn('text-xs font-semibold', u.days <= 3 ? 'text-negative' : 'text-muted-foreground')}>
+                                                {when(u.days)}
+                                            </p>
                                         </div>
                                     </li>
                                 ))}
@@ -236,7 +269,9 @@ export default function Tools({ categories, rules, upcoming, monthlySubscription
                                 </Button>
                             ))}
                         </div>
-                        <p className="text-muted-foreground mt-3 text-xs">CSV with date, type, description, category, card, source and signed amount in MAD.</p>
+                        <p className="text-muted-foreground mt-3 text-xs">
+                            CSV with date, type, description, category, card, source and signed amount in MAD.
+                        </p>
                     </Panel>
                 </div>
 
@@ -258,7 +293,11 @@ export default function Tools({ categories, rules, upcoming, monthlySubscription
                                     <div className="min-w-0 flex-1">
                                         <p className="flex items-center gap-2 truncate font-semibold">
                                             <span className="truncate">{r.description}</span>
-                                            {r.is_subscription && <Pill className="bg-lime/40 text-lime-foreground dark:bg-lime/15 dark:text-lime py-0.5">Subscription</Pill>}
+                                            {r.is_subscription && (
+                                                <Pill className="bg-lime/40 text-lime-foreground dark:bg-lime/15 dark:text-lime py-0.5">
+                                                    Subscription
+                                                </Pill>
+                                            )}
                                             {!r.is_active && <Pill className="bg-muted py-0.5">Paused</Pill>}
                                         </p>
                                         <p className="text-muted-foreground text-xs capitalize">
@@ -271,7 +310,13 @@ export default function Tools({ categories, rules, upcoming, monthlySubscription
                                         {format(r.amount)}
                                     </span>
                                     <div className="flex shrink-0">
-                                        <Button variant="ghost" size="icon" className="size-8" aria-label={`Edit ${r.description}`} onClick={() => setRuleDialog({ open: true, rule: r })}>
+                                        <Button
+                                            variant="ghost"
+                                            size="icon"
+                                            className="size-8"
+                                            aria-label={`Edit ${r.description}`}
+                                            onClick={() => setRuleDialog({ open: true, rule: r })}
+                                        >
                                             <Pencil className="size-3.5" />
                                         </Button>
                                         <Button
@@ -305,7 +350,11 @@ export default function Tools({ categories, rules, upcoming, monthlySubscription
                             { href: route('password.edit'), label: 'Password', icon: KeyRound },
                             { href: route('appearance'), label: 'Appearance & dark mode', icon: Palette },
                         ].map((l) => (
-                            <Link key={l.label} href={l.href} className="hover:bg-muted flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm font-semibold">
+                            <Link
+                                key={l.label}
+                                href={l.href}
+                                className="hover:bg-muted flex items-center gap-3 rounded-xl px-2 py-2.5 text-sm font-semibold"
+                            >
                                 <l.icon className="text-muted-foreground size-4" />
                                 <span className="flex-1">{l.label}</span>
                                 <ChevronRight className="text-muted-foreground size-4" />
@@ -323,7 +372,12 @@ export default function Tools({ categories, rules, upcoming, monthlySubscription
                 categories={categories}
                 cards={cards}
             />
-            <ConfirmDelete url={confirm?.url ?? null} title={confirm?.title ?? ''} description={confirm?.description ?? ''} onClose={() => setConfirm(null)} />
+            <ConfirmDelete
+                url={confirm?.url ?? null}
+                title={confirm?.title ?? ''}
+                description={confirm?.description ?? ''}
+                onClose={() => setConfirm(null)}
+            />
         </AppLayout>
     );
 }

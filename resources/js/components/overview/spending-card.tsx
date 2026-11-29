@@ -67,7 +67,12 @@ export function SpendingCard({ spending }: { spending: Spending }) {
                                 </Pie>
                                 <Tooltip
                                     formatter={(value) => format(Number(value))}
-                                    contentStyle={{ borderRadius: 12, border: 'none', background: 'var(--popover)', color: 'var(--popover-foreground)' }}
+                                    contentStyle={{
+                                        borderRadius: 12,
+                                        border: 'none',
+                                        background: 'var(--popover)',
+                                        color: 'var(--popover-foreground)',
+                                    }}
                                     itemStyle={{ color: 'var(--popover-foreground)' }}
                                 />
                             </PieChart>
@@ -88,7 +93,9 @@ export function SpendingCard({ spending }: { spending: Spending }) {
                         <p
                             className={cn(
                                 'mx-auto mt-4 rounded-full px-3 py-1.5 text-center text-xs font-semibold',
-                                spending.insight.direction === 'up' ? 'bg-negative/12 text-negative' : 'bg-lime/40 text-lime-foreground dark:bg-lime/15 dark:text-lime',
+                                spending.insight.direction === 'up'
+                                    ? 'bg-negative/12 text-negative'
+                                    : 'bg-lime/40 text-lime-foreground dark:bg-lime/15 dark:text-lime',
                             )}
                         >
                             {spending.insight.message}
