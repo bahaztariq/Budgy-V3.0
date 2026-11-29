@@ -17,6 +17,10 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->string('currency', 3)->default('MAD');
+            $table->string('avatar')->nullable();
+            $table->string('account_number', 16)->unique();
+            $table->decimal('monthly_income_target', 12, 2)->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

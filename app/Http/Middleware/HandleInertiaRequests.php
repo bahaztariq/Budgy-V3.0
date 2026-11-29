@@ -38,13 +38,36 @@ class HandleInertiaRequests extends Middleware
     {
         [$message, $author] = str(Inspiring::quotes()->random())->explode('-');
 
-        return array_merge(parent::share($request), [
+        $user = $request->user();
+
+        return [
             ...parent::share($request),
             'name' => config('app.name'),
             'quote' => ['message' => trim($message), 'author' => trim($author)],
             'auth' => [
-                'user' => $request->user(),
+                'user' => $user?->only([
+                    'id', 'name', 'email', 'avatar', 'currency', 'account_number',
+                    'monthly_income_target', 'email_verified_at', 'created_at', 'updated_at',
+                ]),
             ],
-        ]);
+            'currencies' => config('budgy.currencies'),
+            'baseCurrency' => config('budgy.base_currency'),
+            'notifications' => fn () => $user ? [
+                'unread' => $user->unreadNotifications()->count(),
+                'items' => $user->notifications()->latest()->limit(8)->get()->map(fn ($n) => [
+                    'id' => $n->id,
+                    'kind' => $n->data['kind'] ?? 'info',
+                    'title' => $n->data['title'] ?? '',
+                    'body' => $n->data['body'] ?? '',
+                    'url' => $n->data['url'] ?? null,
+                    'read' => $n->read_at !== null,
+                    'created_at' => $n->created_at->toIso8601String(),
+                ]),
+            ] : null,
+            'flash' => [
+                'success' => fn () => $request->session()->get('success'),
+                'error' => fn () => $request->session()->get('error'),
+            ],
+        ];
     }
 }
